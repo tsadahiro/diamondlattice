@@ -1,0 +1,40 @@
+import { Canvas } from "@react-three/fiber";
+
+export default function App() {
+
+
+  function Atom({pos}){
+    return (
+      <mesh position={pos}>
+        <sphereGeometry args={[0.1, 32]} />
+        <meshPhongMaterial />
+      </mesh>
+ 
+    )
+  }
+
+  function Atoms(){
+    const atoms = [];
+    for (let x=-10; x<10; x++){
+      for (let y=-10; y<10; y++){
+        for (let z=-5; z<5; z++){
+          if ((x+y+z)%2==0){
+            atoms.push(<Atom pos={[x,y,z]}/>);
+            atoms.push(<Atom pos={[x+1/2,y+1/2,z+1/2]}/>);            
+          }
+        }
+      }
+    }
+    return atoms;
+  }  
+
+  return (
+  <div style={{width:"200dvh",height:"100dvh"}}>
+    <Canvas>
+      <Atoms/>
+      <ambientLight intensity={0.1} />
+      <directionalLight position={[0, 0, 5]} color="blue" />
+    </Canvas>
+  </div>
+);
+}
